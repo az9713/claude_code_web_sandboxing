@@ -1,0 +1,252 @@
+{
+  "configurations": {
+    "minimal": {
+      "name": "Minimal Security (Most Restrictive)",
+      "description": "Only allows localhost. Use when running completely untrusted code.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "127.0.0.1"
+          ]
+        }
+      },
+      "use_cases": [
+        "Running completely untrusted code",
+        "Testing unknown scripts",
+        "Maximum security isolation"
+      ]
+    },
+
+    "package_development": {
+      "name": "Package Development",
+      "description": "Allows package registries for Python, Node.js, and popular CDNs.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "pythonhosted.org",
+            "registry.npmjs.org",
+            "cdn.jsdelivr.net",
+            "unpkg.com",
+            "rubygems.org"
+          ]
+        }
+      },
+      "use_cases": [
+        "Installing Python packages with pip",
+        "Installing Node.js packages with npm",
+        "Fetching from CDNs",
+        "Ruby gem installation"
+      ]
+    },
+
+    "api_development": {
+      "name": "API Development",
+      "description": "Allows local development and common API services.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "127.0.0.1",
+            "*.local",
+            "api.github.com",
+            "api.stripe.com",
+            "api.openai.com",
+            "*.googleapis.com"
+          ],
+          "blockedDomains": [
+            "analytics.google.com",
+            "*.production-domain.com"
+          ]
+        }
+      },
+      "use_cases": [
+        "Developing with third-party APIs",
+        "Testing API integrations",
+        "Preventing production access",
+        "Blocking analytics in development"
+      ]
+    },
+
+    "web_development": {
+      "name": "Web Development",
+      "description": "Comprehensive setup for full-stack web development.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "127.0.0.1",
+            "*.local",
+            "*.localhost",
+            "api.github.com",
+            "raw.githubusercontent.com",
+            "pypi.org",
+            "files.pythonhosted.org",
+            "registry.npmjs.org",
+            "cdn.jsdelivr.net",
+            "unpkg.com",
+            "fonts.googleapis.com",
+            "fonts.gstatic.com"
+          ]
+        }
+      },
+      "use_cases": [
+        "Full-stack development",
+        "Frontend and backend work",
+        "Package installation",
+        "Asset loading from CDNs"
+      ]
+    },
+
+    "data_science": {
+      "name": "Data Science",
+      "description": "Configuration for data science and ML workflows.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "pypi.org",
+            "files.pythonhosted.org",
+            "huggingface.co",
+            "*.huggingface.co",
+            "kaggle.com",
+            "*.kaggle.com",
+            "raw.githubusercontent.com",
+            "archive.ics.uci.edu"
+          ]
+        }
+      },
+      "use_cases": [
+        "Installing ML libraries",
+        "Downloading datasets",
+        "Accessing model repositories",
+        "Kaggle competitions"
+      ]
+    },
+
+    "enterprise": {
+      "name": "Enterprise Environment",
+      "description": "Locked-down configuration with explicit allowlist for internal services.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "*.internal.company.com",
+            "artifactory.company.com",
+            "git.company.com",
+            "api.company.com"
+          ],
+          "blockedDomains": [
+            "*"
+          ]
+        }
+      },
+      "use_cases": [
+        "Corporate environments",
+        "Internal tool development",
+        "Strict security requirements",
+        "Compliance mandates"
+      ]
+    },
+
+    "testing": {
+      "name": "Testing Environment",
+      "description": "Configuration for running tests safely.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "127.0.0.1",
+            "*.test",
+            "*.staging.company.com",
+            "httpbin.org"
+          ],
+          "blockedDomains": [
+            "*.production.company.com",
+            "analytics.google.com",
+            "*.amplitude.com",
+            "*.segment.io"
+          ]
+        }
+      },
+      "use_cases": [
+        "Running test suites",
+        "Integration testing",
+        "Preventing production data pollution",
+        "Safe CI/CD pipelines"
+      ]
+    },
+
+    "education": {
+      "name": "Educational Environment",
+      "description": "Safe environment for teaching and learning programming.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "api.github.com",
+            "raw.githubusercontent.com",
+            "httpbin.org",
+            "jsonplaceholder.typicode.com",
+            "pokeapi.co"
+          ]
+        }
+      },
+      "use_cases": [
+        "Teaching programming",
+        "Student projects",
+        "Coding bootcamps",
+        "Safe experimentation"
+      ]
+    },
+
+    "code_review": {
+      "name": "Code Review",
+      "description": "Minimal allowlist for reviewing pull requests safely.",
+      "config": {
+        "sandbox": {
+          "enabled": true,
+          "allowedDomains": [
+            "localhost",
+            "api.github.com"
+          ],
+          "blockedDomains": [
+            "*"
+          ]
+        }
+      },
+      "use_cases": [
+        "Reviewing pull requests",
+        "Running untrusted code",
+        "Security audits",
+        "Validating contributions"
+      ]
+    },
+
+    "disabled": {
+      "name": "Sandboxing Disabled",
+      "description": "No network restrictions. Only use with completely trusted code.",
+      "config": {
+        "sandbox": {
+          "enabled": false
+        }
+      },
+      "use_cases": [
+        "Trusted, vetted code only",
+        "Production deployments (with other security)",
+        "When full network access is required"
+      ],
+      "warning": "⚠️ Disabling sandboxing removes network protection. Only use with trusted code!"
+    }
+  }
+}
